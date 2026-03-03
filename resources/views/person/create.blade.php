@@ -40,6 +40,18 @@
                                     <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
                                 </div>
                             </span>
+
+                            <span class="sm:col-span-3">
+                                <div class="mb-4">
+                                    <label for="business_id" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Business:</label>
+                                    <select name="business_id" id="business_id" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                                        <option value="">Select a business</option>
+                                        @foreach ($businesses as $business)
+                                            <option value="{{ $business->id }}" @selected(old('business_id') == $business->id)>{{ $business->business_name }}</option>
+                                        @endforeach
+                                    </select>   
+                                </div>
+                            </span>
                             
                         </div>
                         

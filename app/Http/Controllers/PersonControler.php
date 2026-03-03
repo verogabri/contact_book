@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Person;
+use App\Models\Business;
 use Illuminate\Http\Request;
 
 class PersonControler extends Controller
@@ -14,6 +15,7 @@ class PersonControler extends Controller
     {
         //
         $people = Person::all();
+        // $people = Person::with('business')->get(); // Eager loading per ottimizzare le query
         return view('person.index', compact('people'));
     }
 
@@ -25,7 +27,8 @@ class PersonControler extends Controller
         //
         // dd('create');
 
-        return view('person.create');
+        $businesses = Business::all();
+        return view('person.create', compact('businesses'));
     }
 
     /**
@@ -41,6 +44,7 @@ class PersonControler extends Controller
             'lastname' => 'required|string|max:255',
             'email' => 'nullable|email|unique:people,email',
             'phone' => 'nullable|string|max:20',
+            'business_id' => 'nullable|exists:businesses,id',
         ]);
 
         // Person::create($validated);
@@ -49,6 +53,7 @@ class PersonControler extends Controller
         $person->lastname = $validated['lastname'];
         $person->email = $validated['email'] ?? null;
         $person->phone = $validated['phone'] ?? null;
+        $person->business_id = $validated['business_id'] ?? null;
         $person->save();
 
         return redirect()->route('person.index')->with('success', 'Person created successfully.');
@@ -71,7 +76,8 @@ class PersonControler extends Controller
     public function edit(Person $person)
     {
         //
-        return view('person.edit')->with('person', $person);
+        $businesses = Business::all();
+        return view('person.edit', compact('person', 'businesses'));
 
     }
 
@@ -86,12 +92,14 @@ class PersonControler extends Controller
             'lastname' => 'required|string|max:255',
             'email' => 'nullable|email|unique:people,email,' . $person->id,
             'phone' => 'nullable|string|max:20',
+            'business_id' => 'nullable|exists:businesses,id',
         ]);
 
         $person->firstname = $validated['firstname'];
         $person->lastname = $validated['lastname'];
         $person->email = $validated['email'] ?? null;
         $person->phone = $validated['phone'] ?? null;
+        $person->business_id = $validated['business_id'] ?? null;
         $person->save();    
 
         return redirect()->route('person.index')->with('success', 'Person updated successfully.');
