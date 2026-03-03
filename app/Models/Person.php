@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Person extends Model
 {
@@ -26,6 +27,13 @@ class Person extends Model
         // return $this->belongsTo(Business::class);
         return $this->belongsTo(Business::class)->withTrashed(); // se voglio includere anche i business soft deleted
     }
+    
+
+    // relazione polimorfica one to many: Person has many Task
+    public function tasks(): MorphMany
+    {
+        return $this->morphMany(Task::class, 'taskable');
+    }  
     
 
 }

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Business extends Model
 {
@@ -33,4 +35,16 @@ class Business extends Model
     {
         return $this->hasMany(Person::class);
     }
+
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(BusinessCategory::class, 'business_category_business');
+    }
+
+    // relazione polimorfica one to many: Business has many Task
+    public function tasks(): MorphMany
+    {
+        return $this->morphMany(Task::class, 'taskable');
+    }  
+     
 }

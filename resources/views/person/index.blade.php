@@ -30,7 +30,10 @@
                         <tbody>
                             @foreach ($people as $person)
                                 <tr>
-                                    <td class="border px-4 py-2">{{ $person->firstname }} {{ $person->lastname }}</td>
+                                    <td class="border px-4 py-2">
+                                        <a href="{{ route('person.view', $person->id) }}" class="text-blue-500 hover:text-blue-700">
+                                        {{ $person->firstname }} {{ $person->lastname }}</a>
+                                    </td>
                                     <td class="border px-4 py-2">{{ $person->email }}</td>
                                     <td class="border px-4 py-2">{{ $person->phone }}</td>
                                     <td class="border px-4 py-2 {{ ($person->business?->deleted_at)?'italic': '' }}">{{ $person->business_id }}</td>

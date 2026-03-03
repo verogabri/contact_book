@@ -24,6 +24,7 @@ Route::controller(App\Http\Controllers\PersonController::class)
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
         Route::post('/store', 'store')->name('store');
+        Route::get('/{person}/view', 'view')->name('view');
         Route::get('/{person}/edit', 'edit')->name('edit');
         Route::put('/{person}/update', 'update')->name('update');
         Route::delete('/{person}/destroy', 'destroy')->name('destroy');
@@ -36,6 +37,7 @@ Route::controller(App\Http\Controllers\BusinessController::class)
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
         Route::post('/store', 'store')->name('store');
+        Route::get('/{business}/view', 'view')->name('view');
         Route::get('/{business}/edit', 'edit')->name('edit');
         Route::put('/{business}/update', 'update')->name('update');
         Route::delete('/{business}/destroy', 'destroy')->name('destroy');
