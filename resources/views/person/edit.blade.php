@@ -12,6 +12,17 @@
                     
                     <h3 class="text-lg font-semibold mb-4">Edit {{ $person->firstname }} {{ $person->lastname }}</h3>
 
+                    @if( $errors->any() )
+                        <div class="mb-4">
+                            <ul class="list-disc list-inside text-red-500">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    
+
                     <form action="{{ route('person.update', $person->id) }}" method="POST">
                         @csrf
                         @method('PUT')

@@ -17,7 +17,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::controller(App\Http\Controllers\PersonControler::class)
+Route::controller(App\Http\Controllers\PersonController::class)
     ->prefix('person')->name('person.')
     ->middleware('auth')
     ->group(function () {
@@ -27,6 +27,18 @@ Route::controller(App\Http\Controllers\PersonControler::class)
         Route::get('/{person}/edit', 'edit')->name('edit');
         Route::put('/{person}/update', 'update')->name('update');
         Route::delete('/{person}/destroy', 'destroy')->name('destroy');
+});
+
+Route::controller(App\Http\Controllers\BusinessController::class)
+    ->prefix('business')->name('business.')
+    ->middleware('auth')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
+        Route::get('/{business}/edit', 'edit')->name('edit');
+        Route::put('/{business}/update', 'update')->name('update');
+        Route::delete('/{business}/destroy', 'destroy')->name('destroy');
 });
 
 require __DIR__.'/auth.php';

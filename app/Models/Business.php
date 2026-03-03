@@ -12,6 +12,16 @@ class Business extends Model
     /** @use HasFactory<\Database\Factories\BusinessFactory> */
     use HasFactory, SoftDeletes;
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'business_name',
+        'contact_email'
+    ];
+
     
     /**
      * people

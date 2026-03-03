@@ -33,8 +33,8 @@
                                     <td class="border px-4 py-2">{{ $person->firstname }} {{ $person->lastname }}</td>
                                     <td class="border px-4 py-2">{{ $person->email }}</td>
                                     <td class="border px-4 py-2">{{ $person->phone }}</td>
-                                    <td class="border px-4 py-2">{{ $person->business_id }}</td>
-                                    <td class="border px-4 py-2">{{ $person->business?->business_name }}</td>
+                                    <td class="border px-4 py-2 {{ ($person->business?->deleted_at)?'italic': '' }}">{{ $person->business_id }}</td>
+                                    <td class="border px-4 py-2 {{ ($person->business?->deleted_at)?'italic': '' }}">{{ $person->business?->business_name }}</td>
                                     <td class="border px-4 py-2">
                                         <div class="flex space-x-2">
                                             <a href="{{ route('person.edit', $person->id) }}" class="text-blue-500 hover:text-blue-700">
