@@ -43,4 +43,14 @@ Route::controller(App\Http\Controllers\BusinessController::class)
         Route::delete('/{business}/destroy', 'destroy')->name('destroy');
 });
 
+
+Route::controller(App\Http\Controllers\TaskController::class)
+    ->prefix('task')->name('task.')
+    ->middleware('auth')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/store', 'store')->name('store');
+        Route::put('/{task}/complete', 'complete')->name('complete');
+});
+
 require __DIR__.'/auth.php';

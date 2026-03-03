@@ -24,6 +24,7 @@
                                 <th class="px-4 py-2">Phone</th>
                                 <th class="px-4 py-2">Business ID</th>
                                 <th class="px-4 py-2">Business Name</th>
+                                <th class="px-4 py-2">Tags</th>
                                 <th class="px-4 py-2">Actions</th>
                             </tr>
                         </thead>
@@ -38,6 +39,12 @@
                                     <td class="border px-4 py-2">{{ $person->phone }}</td>
                                     <td class="border px-4 py-2 {{ ($person->business?->deleted_at)?'italic': '' }}">{{ $person->business_id }}</td>
                                     <td class="border px-4 py-2 {{ ($person->business?->deleted_at)?'italic': '' }}">{{ $person->business?->business_name }}</td>
+                                    <td class="border px-4 py-2">
+                                        @foreach ($person->tags as $tag)
+                                            <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">{{ $tag->tag_name }}</span>
+                                        @endforeach
+                                    </td>
+                                    
                                     <td class="border px-4 py-2">
                                         <div class="flex space-x-2">
                                             <a href="{{ route('person.edit', $person->id) }}" class="text-blue-500 hover:text-blue-700">
