@@ -16,7 +16,7 @@ class PersonController extends Controller
     public function index()
     {
         //
-        $people = Person::all();
+        $people = Person::paginate(25);
         // $people = Person::with('business')->get(); // Eager loading per ottimizzare le query
         return view('person.index', compact('people'));
     }

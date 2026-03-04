@@ -14,7 +14,8 @@ class BusinessController extends Controller
     public function index()
     {
         //
-        $businesses = Business::all();
+        // $businesses = Business::paginate(25);
+        $businesses = Business::withCount('people')->paginate(25);
         return view('business.index', compact('businesses'));
     }
 

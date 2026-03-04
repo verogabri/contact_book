@@ -16,7 +16,8 @@ class TaskController extends Controller
     {
         //
         // $tasks = Task::all();   
-        $tasks = Task::notCompleted()->get(); // Utilizza lo scope "notCompleted" per filtrare i task non completati
+        // $tasks = Task::notCompleted()->get(); // Utilizza lo scope "notCompleted" per filtrare i task non completati
+        $tasks = Task::notCompleted()->paginate(10); // Utilizza lo scope "notCompleted" per filtrare i task non completati
         return view('task.index', compact('tasks'));
     }
 

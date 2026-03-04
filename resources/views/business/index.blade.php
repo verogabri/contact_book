@@ -22,6 +22,7 @@
                                 <th class="px-4 py-2">Name</th>
                                 <th class="px-4 py-2">Contact</th>
                                 <th class="px-4 py-2">Categories</th>
+                                <th class="px-4 py-2">People Count</th>
                                 <th class="px-4 py-2">Tags</th>
 
                                 <th class="px-4 py-2">Actions</th>
@@ -39,12 +40,14 @@
                                         @foreach ($business->categories as $category)
                                             <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">{{ $category->category_name }}</span>
                                         @endforeach
-                                    <td class="border px-4 py-2">
+                                    <td class="border px-4 py-2 text-right">
+                                        {{ ($business->people_count > 0) ? $business->people_count : '' }}
+                                    </td>
+                                    <td class="border px-4 py-2 ">
                                         @foreach ($business->tags as $tag)
                                             <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">{{ $tag->tag_name }}</span>
-                                        @endforeach
+                                        @endforeach  
                                     </td>
-                                       
                                     <td class="border px-4 py-2">
                                          
                                         <div class="flex space-x-2">
@@ -61,6 +64,11 @@
                             @endforeach
                         </tbody>
                     </table>
+
+                    <div class="mt-4">
+                        {{ $businesses->links() }}
+                    </div>
+
                 </div>
             </div>
         </div>
