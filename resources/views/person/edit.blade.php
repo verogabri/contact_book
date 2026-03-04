@@ -21,7 +21,7 @@
                             </ul>
                         </div>
                     @endif
-                    
+
 
                     <form action="{{ route('person.update', $person->id) }}" method="POST">
                         @csrf
@@ -65,8 +65,21 @@
                             </span>
                             
                         </div>
+
+                        <div class="mt-5">
+                            <h4 class="font-semibold pt-5">Tags</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-6">
+                                @foreach ($tags as $tag)
+                                    <span class="sm:col-span-2">
+                                        <input type="checkbox" id="tag{{$tag->id}}" name="tags[]" value="{{$tag->id}}" @checked(in_array($tag->tag_name, $person->tags->pluck('tag_name')->toArray()))>
+                                        <label for="tag{{$tag->id}}"> {{$tag->tag_name}}</label>
+                                    </span>
+                                @endforeach
+                            </div>
+                        </div>
+
                         
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between mt-5">
                             <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Update</button>
                             <a href="{{ route('person.index') }}" class="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800">Cancel</a>
                         </div>

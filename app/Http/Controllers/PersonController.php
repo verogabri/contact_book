@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Person;
 use App\Models\Business;
+use App\Models\Tag;
+
 use Illuminate\Http\Request;
 
 class PersonController extends Controller
@@ -28,7 +30,8 @@ class PersonController extends Controller
         // dd('create');
 
         $businesses = Business::all();
-        return view('person.create', compact('businesses'));
+        $tags = Tag::all();
+        return view('person.create', compact('businesses', 'tags'));
     }
 
     /**
@@ -56,6 +59,8 @@ class PersonController extends Controller
         $person->business_id = $validated['business_id'] ?? null;
         $person->save();
 
+        $person->tags()->attach($request->input('tags', [])); // se non ci sono tags selezionati, passo un array vuoto per evitare errori
+
         return redirect()->route('person.index')->with('success', 'Person created successfully.');
 
     }
@@ -78,7 +83,8 @@ class PersonController extends Controller
     {
         //
         $businesses = Business::all();
-        return view('person.edit', compact('person', 'businesses'));
+        $tags = Tag::all();
+        return view('person.edit', compact('person', 'businesses', 'tags'));
 
     }
 
@@ -102,6 +108,8 @@ class PersonController extends Controller
         $person->phone = $validated['phone'] ?? null;
         $person->business_id = $validated['business_id'] ?? null;
         $person->save();    
+
+        $person->tags()->sync($request->input('tags', [])); // se non ci sono tags selezionati, passo un array vuoto per evitare errori
 
         return redirect()->route('person.index')->with('success', 'Person updated successfully.');
 
